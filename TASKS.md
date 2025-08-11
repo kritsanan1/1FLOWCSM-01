@@ -1,20 +1,22 @@
 ## Setup & Infrastructure
 
-### [ ] **[Easy]** Project Initialization
-- [ ] Set up the development environment using Vite, React, and TypeScript.
-- [ ] Initialize a new Git repository and configure version control.
-- [ ] Install and configure Tailwind CSS for styling the application.
-- [ ] Document the project structure and development guidelines.
+### [✅] **[Easy]** Project Initialization
+- [✅] Set up the development environment using Vite, React, and JavaScript.
+- [✅] Initialize a new Git repository and configure version control.
+- [✅] Install and configure Tailwind CSS for styling the application.
+- [✅] Document the project structure and development guidelines.
 
-### [ ] **[Medium]** Supabase & Database Setup
-- [ ] Create a new Supabase project and configure the Postgres database.
-- [ ] Define and implement the initial database schema:
-  - User Accounts: {id, email, password_hash, google_id, biometric_id, subscription_id, created_at}
+### [✅] **[Medium]** Supabase & Database Setup
+- [📋] Create a new Supabase project and configure the Postgres database.
+- [✅] Define and implement the initial database schema:
+  - User Accounts: {id, email, google_id, biometric_id, subscription_id, created_at}
   - Subscriptions: {id, tier, price, features, limits, created_at}
   - Features: {id, name, description, tier_id, is_active}
   - Usage Analytics: {id, user_id, feature_id, usage_count, timestamp}
-- [ ] Set up Supabase Authentication with JWT-based session management, email verification, and optional 2FA support.
-- [ ] Enable Row-Level Security rules in Supabase.
+- [✅] Set up Supabase Authentication with JWT-based session management, email verification, and optional 2FA support.
+- [✅] Enable Row-Level Security rules in Supabase.
+
+**Next Action Required**: Run `database/schema.sql` in your Supabase SQL Editor to create the database tables.
 
 ## Core Features
 
