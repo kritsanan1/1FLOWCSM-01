@@ -175,4 +175,5 @@ class AIService {
   }
 }
 
-export default new AIService();
+export const aiService = new AIService();
+export default aiService;

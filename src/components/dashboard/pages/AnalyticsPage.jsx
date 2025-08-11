@@ -4,7 +4,9 @@ import { useAuth } from '../../../contexts/AuthContext';
 import PredictiveAnalytics from '../../analytics/PredictiveAnalytics';
 import SentimentAnalysis from '../../analytics/SentimentAnalysis';
 import CustomerJourneyMap from '../../customer/CustomerJourneyMap';
+import CustomerDirectory from '../../customer/CustomerDirectory';
 import AutomationWorkflows from '../../workflow/AutomationWorkflows';
+import RevenueOptimization from '../../revenue/RevenueOptimization';
 import { 
   ChartBarIcon, 
   UsersIcon, 
@@ -158,7 +160,9 @@ const AnalyticsPage = () => {
     { value: 'predictions', label: 'Predictions', icon: FunnelIcon },
     { value: 'sentiment', label: 'Sentiment', icon: ChatBubbleLeftRightIcon },
     { value: 'journey', label: 'Journey', icon: MapIcon },
-    { value: 'automation', label: 'Automation', icon: BoltIcon }
+    { value: 'automation', label: 'Automation', icon: BoltIcon },
+    { value: 'directory', label: 'Directory', icon: UsersIcon },
+    { value: 'optimization', label: 'Revenue Optimization', icon: TrendingUpIcon }
   ];
 
   const getRiskColor = (riskLevel) => {
@@ -465,7 +469,15 @@ const AnalyticsPage = () => {
         <AutomationWorkflows userId={user?.id} />
       )}
 
-      {['customers', 'revenue', 'engagement', 'predictions'].includes(selectedMetric) && (
+      {selectedMetric === 'directory' && (
+        <CustomerDirectory />
+      )}
+
+      {selectedMetric === 'optimization' && (
+        <RevenueOptimization />
+      )}
+
+      {['customers', 'engagement', 'predictions'].includes(selectedMetric) && (
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow">
           <div className="p-6 border-b border-gray-200 dark:border-gray-700">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white">

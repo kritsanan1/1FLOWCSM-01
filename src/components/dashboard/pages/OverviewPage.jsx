@@ -7,6 +7,7 @@ import AchievementSystem from '../../gamification/AchievementSystem';
 import PredictiveAnalytics from '../../analytics/PredictiveAnalytics';
 import SentimentAnalysis from '../../analytics/SentimentAnalysis';
 import MobileCSMAssistant from '../../mobile/MobileCSMAssistant';
+import RevenueOptimization from '../../revenue/RevenueOptimization';
 import { 
   ChartBarIcon, 
   UsersIcon, 

@@ -95,4 +95,5 @@ class SocialMediaService {
   }
 }
 
-export default new SocialMediaService();
+export const socialMediaService = new SocialMediaService();
+export default socialMediaService;

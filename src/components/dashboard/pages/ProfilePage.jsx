@@ -1,6 +1,6 @@
-
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../../contexts/AuthContext';
+import SettingsPanel from '../../settings/SettingsPanel';
 import { 
   UserCircleIcon, 
   CogIcon, 
@@ -335,6 +335,8 @@ const ProfilePage = () => {
           </div>
         </div>
       </div>
+      {/* Settings Panel */}
+      <SettingsPanel userId={user?.id} />
     </div>
   );
 };
