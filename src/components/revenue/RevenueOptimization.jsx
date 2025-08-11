@@ -26,7 +26,7 @@ const RevenueOptimization = () => {
         overview: {
           totalRevenue: 98750,
           monthlyRecurringRevenue: 42300,
-          averageRevenuePer User: 185,
+          averageRevenuePerUser: 185,
           churnRate: 3.2,
           expansionRate: 18.5,
           netRevenueRetention: 115,
