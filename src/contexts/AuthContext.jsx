@@ -113,6 +113,107 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
+  const signInWithBiometric = async () => {
+    setError(null)
+    try {
+      if (!window.navigator.credentials || !window.PublicKeyCredential) {
+        throw new Error('Biometric authentication not supported')
+      }
+
+      const credential = await navigator.credentials.get({
+        publicKey: {
+          challenge: new Uint8Array(32),
+          allowCredentials: [],
+          timeout: 60000,
+          userVerification: 'required'
+        }
+      })
+
+      if (!credential) {
+        throw new Error('Biometric authentication failed')
+      }
+
+      // Mock implementation - in production, verify with backend
+      const mockUser = {
+        id: 'biometric_user_123',
+        email: 'biometric@example.com',
+        biometric_id: credential.id
+      }
+
+      return mockUser
+    } catch (err) {
+      setError(err.message)
+      throw err
+    }
+  }
+
+  const setupBiometric = async () => {
+    setError(null)
+    try {
+      if (!window.navigator.credentials || !window.PublicKeyCredential) {
+        throw new Error('Biometric authentication not supported')
+      }
+
+      const credential = await navigator.credentials.create({
+        publicKey: {
+          challenge: new Uint8Array(32),
+          rp: { name: '1FLOW.CSM' },
+          user: {
+            id: new TextEncoder().encode(user.id),
+            name: user.email,
+            displayName: user.email
+          },
+          pubKeyCredParams: [{ alg: -7, type: 'public-key' }],
+          timeout: 60000,
+          attestation: 'direct'
+        }
+      })
+
+      if (!credential) {
+        throw new Error('Failed to setup biometric authentication')
+      }
+
+      // Store biometric credential with user profile
+      await updateProfile({ biometric_id: credential.id })
+      return credential
+    } catch (err) {
+      setError(err.message)
+      throw err
+    }
+  }
+
+  const enable2FA = async () => {
+    setError(null)
+    try {
+      const { data, error } = await supabase.auth.mfa.enroll({
+        factorType: 'totp'
+      })
+
+      if (error) throw error
+      return data
+    } catch (err) {
+      setError(err.message)
+      throw err
+    }
+  }
+
+  const verify2FA = async (token, challengeId) => {
+    setError(null)
+    try {
+      const { data, error } = await supabase.auth.mfa.verify({
+        factorId: challengeId,
+        challengeId,
+        code: token
+      })
+
+      if (error) throw error
+      return data
+    } catch (err) {
+      setError(err.message)
+      throw err
+    }
+  }
+
   const signOut = async () => {
     const { error } = await supabase.auth.signOut()
     if (error) {
@@ -157,6 +258,10 @@ export const AuthProvider = ({ children }) => {
     signUp,
     signIn,
     signInWithGoogle,
+    signInWithBiometric,
+    setupBiometric,
+    enable2FA,
+    verify2FA,
     signOut,
     resetPassword,
     updateProfile,

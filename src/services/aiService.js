@@ -173,6 +173,83 @@ class AIService {
       return { sentiment: 'neutral', confidence: 0.5, emotionalTone: 'neutral', urgency: 'medium', topics: ['general'] };
     }
   }
+
+  async generateUpgradeRecommendations({ behaviorProfile, currentSubscription, availableTiers }) {
+    const prompt = `
+      Analyze user behavior and recommend subscription upgrades:
+      
+      Current Subscription: ${currentSubscription.tierId}
+      Engagement Score: ${behaviorProfile.engagementScore}/100
+      Daily Usage: ${behaviorProfile.dailyAverage} actions/day
+      Feature Preferences: ${behaviorProfile.featurePreferences.slice(0, 3).map(f => f.feature).join(', ')}
+      Churn Risk: ${behaviorProfile.churnRisk.level}
+      
+      Available Tiers: ${availableTiers.map(t => `${t.name} ($${t.price})`).join(', ')}
+      
+      Generate personalized upgrade recommendations in JSON format:
+      {
+        "recommendations": [
+          {
+            "tier": "tier_id",
+            "confidence": number,
+            "reasoning": "why this upgrade makes sense",
+            "benefits": ["benefit1", "benefit2"],
+            "urgency": "low|medium|high",
+            "timing": "when to present this offer"
+          }
+        ],
+        "messaging": {
+          "primary": "main message to user",
+          "secondary": "supporting message",
+          "cta": "call to action text"
+        }
+      }
+    `;
+
+    try {
+      const response = await fetch(`${this.baseUrl}?key=${this.geminiApiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.4 }
+        })
+      });
+
+      const result = await response.json();
+      const aiResponse = result.candidates[0].content.parts[0].text;
+      const jsonMatch = aiResponse.match(/\{[\s\S]*\}/);
+      
+      return jsonMatch ? JSON.parse(jsonMatch[0]) : this.getFallbackRecommendations(behaviorProfile, currentSubscription);
+    } catch (error) {
+      console.error('AI Upgrade Recommendations Error:', error);
+      return this.getFallbackRecommendations(behaviorProfile, currentSubscription);
+    }
+  }
+
+  getFallbackRecommendations(behaviorProfile, currentSubscription) {
+    const recommendations = [];
+    
+    if (currentSubscription.tierId === 'starter' && behaviorProfile.engagementScore > 60) {
+      recommendations.push({
+        tier: 'professional',
+        confidence: 0.8,
+        reasoning: 'High engagement indicates readiness for advanced features',
+        benefits: ['Advanced AI insights', 'Predictive analytics', 'Priority support'],
+        urgency: 'medium',
+        timing: 'present_immediately'
+      });
+    }
+    
+    return {
+      recommendations,
+      messaging: {
+        primary: 'Upgrade to unlock powerful features',
+        secondary: 'Based on your usage patterns, you\'re ready for the next level',
+        cta: 'Upgrade Now'
+      }
+    };
+  }
 }
 
 export const aiService = new AIService();
