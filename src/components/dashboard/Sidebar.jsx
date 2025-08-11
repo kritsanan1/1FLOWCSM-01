@@ -13,11 +13,36 @@ import {
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen, userProfile }) => {
   const navigation = [
-    { name: 'Overview', href: '/dashboard/overview', icon: HomeIcon },
-    { name: 'Analytics', href: '/dashboard/analytics', icon: ChartBarIcon },
-    { name: 'Subscription', href: '/dashboard/subscription', icon: CreditCardIcon },
-    { name: 'Profile', href: '/dashboard/profile', icon: UserIcon },
-    { name: 'Settings', href: '/dashboard/settings', icon: Cog6ToothIcon },
+    { 
+      name: 'Overview', 
+      href: '/dashboard/overview', 
+      icon: HomeIcon,
+      description: 'Dashboard home and key metrics'
+    },
+    { 
+      name: 'Analytics', 
+      href: '/dashboard/analytics', 
+      icon: ChartBarIcon,
+      description: 'Advanced analytics and reports'
+    },
+    { 
+      name: 'Subscription', 
+      href: '/dashboard/subscription', 
+      icon: CreditCardIcon,
+      description: 'Manage your subscription plan'
+    },
+    { 
+      name: 'Profile', 
+      href: '/dashboard/profile', 
+      icon: UserIcon,
+      description: 'Account settings and preferences'
+    },
+    { 
+      name: 'Settings', 
+      href: '/dashboard/settings', 
+      icon: Cog6ToothIcon,
+      description: 'App configuration and security'
+    },
   ];
 
   return (
@@ -48,20 +73,28 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen, userProfile }) => {
 
         <nav className="mt-5 px-2 space-y-1">
           {navigation.map((item) => (
-            <NavLink
-              key={item.name}
-              to={item.href}
-              className={({ isActive }) =>
-                `group flex items-center px-2 py-2 text-sm font-medium rounded-md transition-colors ${
-                  isActive
-                    ? 'bg-primary-100 text-primary-900 dark:bg-primary-900 dark:text-primary-100'
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white'
-                }`
-              }
-            >
-              <item.icon className="mr-3 h-6 w-6 flex-shrink-0" />
-              {item.name}
-            </NavLink>
+            <div key={item.name} className="group relative">
+              <NavLink
+                to={item.href}
+                className={({ isActive }) =>
+                  `group flex items-center px-3 py-3 text-sm font-medium rounded-lg transition-all duration-200 transform hover:scale-105 ${
+                    isActive
+                      ? 'bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-lg'
+                      : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white hover:shadow-md'
+                  }`
+                }
+              >
+                <item.icon className="mr-3 h-5 w-5 flex-shrink-0 transition-transform group-hover:scale-110" />
+                <span className="flex-1">{item.name}</span>
+                {/* Active indicator */}
+                <div className="w-2 h-2 bg-primary-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+              </NavLink>
+              
+              {/* Tooltip for mobile */}
+              <div className="absolute left-full ml-2 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 whitespace-nowrap md:hidden">
+                {item.description}
+              </div>
+            </div>
           ))}
         </nav>
 
