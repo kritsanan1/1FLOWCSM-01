@@ -5,6 +5,8 @@ import CustomerHealthScore from '../../ai/CustomerHealthScore';
 import SmartOnboarding from '../../onboarding/SmartOnboarding';
 import AchievementSystem from '../../gamification/AchievementSystem';
 import PredictiveAnalytics from '../../analytics/PredictiveAnalytics';
+import SentimentAnalysis from '../../analytics/SentimentAnalysis';
+import MobileCSMAssistant from '../../mobile/MobileCSMAssistant';
 import { 
   ChartBarIcon, 
   UsersIcon, 
@@ -388,8 +390,9 @@ const OverviewPage = () => {
         />
       </div>
 
-      {/* Predictive Analytics Preview */}
-      <div>
+      {/* Advanced Analytics Grid */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        {/* Predictive Analytics */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow">
           <div className="p-6 border-b border-gray-200 dark:border-gray-700">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
@@ -401,6 +404,35 @@ const OverviewPage = () => {
               customerId="sample_customer"
               timeRange={30}
             />
+          </div>
+        </div>
+
+        {/* Sentiment Analysis Preview */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow">
+          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+              Sentiment Overview
+            </h2>
+          </div>
+          <div className="p-6">
+            <SentimentAnalysis
+              customerId="sample_customer"
+              timeRange={7}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Assistant Preview */}
+      <div className="lg:hidden">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow">
+          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+              Mobile Assistant
+            </h2>
+          </div>
+          <div className="p-6">
+            <MobileCSMAssistant userId={user?.id} />
           </div>
         </div>
       </div>

@@ -2,6 +2,9 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../../contexts/AuthContext';
 import PredictiveAnalytics from '../../analytics/PredictiveAnalytics';
+import SentimentAnalysis from '../../analytics/SentimentAnalysis';
+import CustomerJourneyMap from '../../customer/CustomerJourneyMap';
+import AutomationWorkflows from '../../workflow/AutomationWorkflows';
 import { 
   ChartBarIcon, 
   UsersIcon, 
@@ -9,7 +12,10 @@ import {
   TrendingDownIcon,
   CalendarIcon,
   FunnelIcon,
-  BellIcon
+  BellIcon,
+  ChatBubbleLeftRightIcon,
+  MapIcon,
+  BoltIcon
 } from '@heroicons/react/24/outline';
 
 const AnalyticsPage = () => {
@@ -149,7 +155,10 @@ const AnalyticsPage = () => {
     { value: 'customers', label: 'Customers', icon: UsersIcon },
     { value: 'revenue', label: 'Revenue', icon: TrendingUpIcon },
     { value: 'engagement', label: 'Engagement', icon: BellIcon },
-    { value: 'predictions', label: 'Predictions', icon: FunnelIcon }
+    { value: 'predictions', label: 'Predictions', icon: FunnelIcon },
+    { value: 'sentiment', label: 'Sentiment', icon: ChatBubbleLeftRightIcon },
+    { value: 'journey', label: 'Journey', icon: MapIcon },
+    { value: 'automation', label: 'Automation', icon: BoltIcon }
   ];
 
   const getRiskColor = (riskLevel) => {
@@ -415,20 +424,62 @@ const AnalyticsPage = () => {
         </div>
       </div>
 
-      {/* Advanced Predictive Analytics */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-            Predictive Analytics
-          </h2>
+      {/* Dynamic Content Based on Selected Metric */}
+      {selectedMetric === 'overview' && (
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow">
+          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+              Predictive Analytics
+            </h2>
+          </div>
+          <div className="p-6">
+            <PredictiveAnalytics
+              customerId="analytics_overview"
+              timeRange={parseInt(selectedTimeRange)}
+            />
+          </div>
         </div>
-        <div className="p-6">
-          <PredictiveAnalytics
-            customerId="analytics_overview"
-            timeRange={parseInt(selectedTimeRange)}
-          />
+      )}
+
+      {selectedMetric === 'sentiment' && (
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow">
+          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+              Sentiment Analysis
+            </h2>
+          </div>
+          <div className="p-6">
+            <SentimentAnalysis
+              customerId="analytics_overview"
+              timeRange={parseInt(selectedTimeRange)}
+            />
+          </div>
         </div>
-      </div>
+      )}
+
+      {selectedMetric === 'journey' && (
+        <CustomerJourneyMap customerId="sample_customer" />
+      )}
+
+      {selectedMetric === 'automation' && (
+        <AutomationWorkflows userId={user?.id} />
+      )}
+
+      {['customers', 'revenue', 'engagement', 'predictions'].includes(selectedMetric) && (
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow">
+          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+              {metricCategories.find(cat => cat.value === selectedMetric)?.label} Analytics
+            </h2>
+          </div>
+          <div className="p-6">
+            <PredictiveAnalytics
+              customerId="analytics_overview"
+              timeRange={parseInt(selectedTimeRange)}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };
